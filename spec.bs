@@ -1042,14 +1042,16 @@ The <dfn export http-header id="secure-session-response-header">
 that the client is still in possession of the private key of the session key
 pair.
 
-<a http-header><code>Secure-Session-Response</code></a> is a raw string. Its
-ABNF is: <pre class="abnf">SecureSessionResponse = <a>string</a></pre> This
-string MUST only contain the [=DBSC proof=] JWT.
+<a http-header><code>Secure-Session-Response</code></a> is a structured
+header. Its value must be a string. Its ABNF is:
+<pre class="abnf">SecureSessionResponse = <a>sf-string</a></pre>
+This string MUST only contain the [=DBSC proof=] JWT. Any <a>sf-parameter</a>s SHOULD be
+ignored.
 
 <div class="example" id="secure-session-response-example">
   ```html
   POST example.com/refresh
-  Secure-Session-Response: eyJhbGciOiJFUzI1NiIsInR5cCI6ImRic2Mrand0In0.eyJhdWQiOiJodHRwczovL2V4YW1wbGUuY29tL3JlZyIsImp0aSI6ImN2IiwiaWF0IjoiMTcyNTU3OTA1NSIsImp3ayI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IjZfR0Iydm9RMHFyb01oNk9sREZDRlNfU0pyaVFpMVBUdnZCT2hHWjNiSEkiLCJ5IjoiSWVnT0pVTHlFN1N4SF9DZDFLQ0VSN2xXQnZHRkhRLWgweHlqelVqRUlXRSJ9LCJhdXRob3JpemF0aW9uIjoiYWMifQ.6Fb_vVBDmfNghQiBmIGe8o7tBfYPbPCywhQruP0vIhxgmcJmuNTaMHeVn_M8ZnOm1_bzIitbZqCWEn-1Qzmtyw
+  Secure-Session-Response: "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRic2Mrand0In0.eyJhdWQiOiJodHRwczovL2V4YW1wbGUuY29tL3JlZyIsImp0aSI6ImN2IiwiaWF0IjoiMTcyNTU3OTA1NSIsImp3ayI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IjZfR0Iydm9RMHFyb01oNk9sREZDRlNfU0pyaVFpMVBUdnZCT2hHWjNiSEkiLCJ5IjoiSWVnT0pVTHlFN1N4SF9DZDFLQ0VSN2xXQnZHRkhRLWgweHlqelVqRUlXRSJ9LCJhdXRob3JpemF0aW9uIjoiYWMifQ.6Fb_vVBDmfNghQiBmIGe8o7tBfYPbPCywhQruP0vIhxgmcJmuNTaMHeVn_M8ZnOm1_bzIitbZqCWEn-1Qzmtyw"
   ```
 </div>  
 
@@ -1059,14 +1061,16 @@ The <dfn export http-header id="sec-secure-session-id-header">
 [=request=] by the user agent to request the current session be refreshed,
 with the current session identifier as a string argument.
 
-[:Sec-Secure-Session-Id:] is a raw string. Its ABNF is: <pre
-class="abnf">SecSecureSessionId = <a>sf-string</a></pre> This string MUST only
-contain the session identifier.
+[:Sec-Secure-Session-Id:] is a structured header.
+Its value must be a string. Its ABNF is:
+<pre class="abnf">SecSecureSessionId = <a>sf-string</a></pre>
+This string MUST only contain the session identifier. Any parameters SHOULD be
+ignored.
 
 <div class="example" id="sec-secure-session-id-example">
   ```html
   POST example.com/refresh
-  Sec-Secure-Session-Id: session-id
+  Sec-Secure-Session-Id: "session-id"
   ```
 </div>
 
