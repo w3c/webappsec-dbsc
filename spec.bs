@@ -935,8 +935,8 @@ is:
 <pre class="abnf">SecureSessionRegistration = <a>sf-list</a></pre>
 
 Each item in the list must be an inner list, and each item in the inner list
-MUST be an <a>sf-token</a> representing a supported algorithm (ES256, RS256,
-none). Only these three values are currently supported.
+MUST be an <a>sf-token</a> representing a supported algorithm (ES256, ES384,
+RS256, none). Only these four values are currently supported.
 
 The following <a>sf-parameter</a>s are defined:
 - An <a>sf-parameter</a> whose key is "path", and whose value is an
@@ -1269,12 +1269,12 @@ The header of a [=DBSC proof=] MUST contain at least the following <a>sf-paramet
   :: a [=string=]. This MUST be "dbsc+jwt".
   : alg
   :: a [=string=] defining the algorithm used to sign this JWT. It MUST be
-    "RS256", "ES256", or "none" from [IANA.JOSE.ALGS].
+    "RS256", "ES256", "ES384", or "none" from [IANA.JOSE.ALGS].
   : jwk
   :: a JWK as specified in [[!RFC7517]]. This MUST be present for registration
-    requests if the algorithm is "RS256" or "ES256". It MUST not be present on
-    registration requests if the algorithm is "none". It MUST not be present for
-    refresh requests.
+    requests if the algorithm is "RS256", "ES256", or "ES384". It MUST not be
+    present on registration requests if the algorithm is "none". It MUST not be
+    present for refresh requests.
 
 The payload of [=DBSC proof=] MUST contain at least the following claims:
   : jti
