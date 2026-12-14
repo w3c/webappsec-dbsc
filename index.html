@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://w3c.github.io/webappsec-dbsc/" rel="canonical">
-  <meta content="3df818963b57a73e7c4a2aeb151a59ef1930330d" name="revision">
+  <meta content="ba7f54c8ae573a1bc4426292c096a52e24adb895" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -1413,6 +1413,8 @@ both <code>example.co.uk</code> and <code>www.example.de</code> is <code>example
      <li data-md>
       <p>If <var>URL</var> matches <var>session</var>’s <a data-link-type="dfn" href="#device-bound-session-refresh-url" id="ref-for-device-bound-session-refresh-url">refresh URL</a>, return "exclude".</p>
      <li data-md>
+      <p>Let <var>path</var> be the result of <a data-link-type="dfn" href="https://url.spec.whatwg.org/#url-path-serializer" id="ref-for-url-path-serializer">URL path serializing</a> <var>URL</var>.</p>
+     <li data-md>
       <p>Let <var>specifications</var> be the reverse of <var>scope</var>’s <a data-link-type="dfn" href="#session-scope-scope-specifications" id="ref-for-session-scope-scope-specifications">scope specifications</a>.</p>
      <li data-md>
       <p><a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list-iterate" id="ref-for-list-iterate">For each</a> <var>scope specification</var> in <var>specifications</var>.</p>
@@ -1427,11 +1429,11 @@ both <code>example.co.uk</code> and <code>www.example.de</code> is <code>example
         <p>If any of the following hold, return <var>scope specification</var>’s <a data-link-type="dfn" href="#scope-specification-type" id="ref-for-scope-specification-type">type</a>:</p>
         <ol>
          <li data-md>
-          <p><var>URL</var>’s <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-path" id="ref-for-concept-url-path">path</a> is exactly <var>path pattern</var>.</p>
+          <p><var>path</var> is exactly <var>path pattern</var>.</p>
          <li data-md>
-          <p><var>path pattern</var> ends in '/' and <var>URL</var>’s <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-path" id="ref-for-concept-url-path①">path</a> starts with <var>path pattern</var>.</p>
+          <p><var>path pattern</var> ends in '/' and <var>path</var> starts with <var>path pattern</var>.</p>
          <li data-md>
-          <p><var>URL</var>’s <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-path" id="ref-for-concept-url-path②">path</a> starts with <var>path pattern</var> followed by a '/'.</p>
+          <p><var>path</var> starts with <var>path pattern</var> followed by a '/'.</p>
         </ol>
       </ol>
      <li data-md>
@@ -2935,10 +2937,10 @@ This is an early draft of the spec.
      <li><span class="dfn-paneled" id="eea18c0d">domain label</span>
      <li><span class="dfn-paneled" id="b85ee3be">host</span>
      <li><span class="dfn-paneled" id="959ad97b">origin</span>
-     <li><span class="dfn-paneled" id="c0868016">path</span>
      <li><span class="dfn-paneled" id="bd6b32a4">public suffix</span>
      <li><span class="dfn-paneled" id="bc9d7803">registrable domain</span>
      <li><span class="dfn-paneled" id="dcffbccd">URL</span>
+     <li><span class="dfn-paneled" id="5e76075f">URL path serializing</span>
     </ul>
   </ul>
   <h2 class="heading no-num no-ref settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
@@ -3195,6 +3197,7 @@ let dfnPanelData = {
 "50b05fad": {"dfnID":"50b05fad","dfnText":"method","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-method"}],"title":"8.8. Send request"}],"url":"https://fetch.spec.whatwg.org/#concept-request-method"},
 "55213b5b": {"dfnID":"55213b5b","dfnText":"request","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request"}],"title":"8.3. Identify if a request is allowed to refresh"},{"refs":[{"id":"ref-for-concept-request\u2460"}],"title":"8.5. Identify session needing refresh"},{"refs":[{"id":"ref-for-concept-request\u2461"}],"title":"8.6. Identify if missing session credential"},{"refs":[{"id":"ref-for-concept-request\u2462"}],"title":"8.8. Send request"},{"refs":[{"id":"ref-for-concept-request\u2463"}],"title":"8.10. Process session registration"},{"refs":[{"id":"ref-for-concept-request\u2464"}],"title":"8.12. Add debug header"},{"refs":[{"id":"ref-for-concept-request\u2465"}],"title":"9.3. `Secure-Session-Response` HTTP header field"},{"refs":[{"id":"ref-for-concept-request\u2466"}],"title":"9.4. `Sec-Secure-Session-Id` HTTP header field"},{"refs":[{"id":"ref-for-concept-request\u2467"}],"title":"9.5. `Secure-Session-Skipped` HTTP header field"},{"refs":[{"id":"ref-for-concept-request\u2468"},{"id":"ref-for-concept-request\u2460\u24ea"}],"title":"9.6. JSON Session Instruction Format"},{"refs":[{"id":"ref-for-concept-request\u2460\u2460"}],"title":"10.1. Changes to the Fetch specification"}],"url":"https://fetch.spec.whatwg.org/#concept-request"},
 "5c66de35": {"dfnID":"5c66de35","dfnText":"get a structured field value","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-header-list-get-structured-header"}],"title":"8.7. Cache challenge"},{"refs":[{"id":"ref-for-concept-header-list-get-structured-header\u2460"}],"title":"8.10. Process session registration"},{"refs":[{"id":"ref-for-concept-header-list-get-structured-header\u2461"}],"title":"8.12. Add debug header"}],"url":"https://fetch.spec.whatwg.org/#concept-header-list-get-structured-header"},
+"5e76075f": {"dfnID":"5e76075f","dfnText":"URL path serializing","external":true,"refSections":[{"refs":[{"id":"ref-for-url-path-serializer"}],"title":"8.2. Identify if a URL is in scope of a session"}],"url":"https://url.spec.whatwg.org/#url-path-serializer"},
 "649608b9": {"dfnID":"649608b9","dfnText":"list","external":true,"refSections":[{"refs":[{"id":"ref-for-list"},{"id":"ref-for-list\u2460"}],"title":"7.3. Device bound session"},{"refs":[{"id":"ref-for-list\u2461"}],"title":"7.4. Session scope"},{"refs":[{"id":"ref-for-list\u2462"}],"title":"8.6. Identify if missing session credential"},{"refs":[{"id":"ref-for-list\u2463"}],"title":"8.11. Create session key pair"},{"refs":[{"id":"ref-for-list\u2467"},{"id":"ref-for-list\u2468"}],"title":"9.6. JSON Session Instruction Format"},{"refs":[{"id":"ref-for-list\u2460\u24ea"}],"title":"9.7. JSON Session Scope Instruction Format"},{"refs":[{"id":"ref-for-list\u2460\u2460"}],"title":"10.1. Changes to the Fetch specification"}],"url":"https://infra.spec.whatwg.org/#list"},
 "64b62ea0": {"dfnID":"64b62ea0","dfnText":"redirect mode","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-redirect-mode"}],"title":"8.8. Send request"}],"url":"https://fetch.spec.whatwg.org/#concept-request-redirect-mode"},
 "6ee0eab1": {"dfnID":"6ee0eab1","dfnText":"header list (for request)","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-header-list"}],"title":"8.6. Identify if missing session credential"},{"refs":[{"id":"ref-for-concept-request-header-list\u2460"},{"id":"ref-for-concept-request-header-list\u2461"},{"id":"ref-for-concept-request-header-list\u2462"}],"title":"8.8. Send request"},{"refs":[{"id":"ref-for-concept-request-header-list\u2463"},{"id":"ref-for-concept-request-header-list\u2464"}],"title":"8.12. Add debug header"}],"url":"https://fetch.spec.whatwg.org/#concept-request-header-list"},
@@ -3225,7 +3228,6 @@ let dfnPanelData = {
 "bc9d7803": {"dfnID":"bc9d7803","dfnText":"registrable domain","external":true,"refSections":[{"refs":[{"id":"ref-for-host-registrable-domain"}],"title":"7.1. Session store"},{"refs":[{"id":"ref-for-host-registrable-domain\u2460"}],"title":"7.2. Sessions by id"},{"refs":[{"id":"ref-for-host-registrable-domain\u2461"}],"title":"7.3. Device bound session"},{"refs":[{"id":"ref-for-host-registrable-domain\u2462"},{"id":"ref-for-host-registrable-domain\u2463"}],"title":"7.7. Registrable origin label"},{"refs":[{"id":"ref-for-host-registrable-domain\u2464"},{"id":"ref-for-host-registrable-domain\u2465"}],"title":"8.1. Identify session"},{"refs":[{"id":"ref-for-host-registrable-domain\u2466"}],"title":"8.5. Identify session needing refresh"},{"refs":[{"id":"ref-for-host-registrable-domain\u2467"}],"title":"8.8. Send request"},{"refs":[{"id":"ref-for-host-registrable-domain\u2468"},{"id":"ref-for-host-registrable-domain\u2460\u24ea"}],"title":"8.9. Create session"},{"refs":[{"id":"ref-for-host-registrable-domain\u2460\u2460"}],"title":"10.1. Changes to the Fetch specification"}],"url":"https://url.spec.whatwg.org/#host-registrable-domain"},
 "bcc085e3": {"dfnID":"bcc085e3","dfnText":"request permission to use","external":true,"refSections":[{"refs":[{"id":"ref-for-dfn-request-permission-to-use"}],"title":"8.11. Create session key pair"}],"url":"https://w3c.github.io/permissions/#dfn-request-permission-to-use"},
 "bd6b32a4": {"dfnID":"bd6b32a4","dfnText":"public suffix","external":true,"refSections":[{"refs":[{"id":"ref-for-host-public-suffix"}],"title":"7.7. Registrable origin label"}],"url":"https://url.spec.whatwg.org/#host-public-suffix"},
-"c0868016": {"dfnID":"c0868016","dfnText":"path","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-url-path"},{"id":"ref-for-concept-url-path\u2460"},{"id":"ref-for-concept-url-path\u2461"}],"title":"8.2. Identify if a URL is in scope of a session"}],"url":"https://url.spec.whatwg.org/#concept-url-path"},
 "c88f3887": {"dfnID":"c88f3887","dfnText":"item","external":true,"refSections":[{"refs":[{"id":"ref-for-struct-item"}],"title":"7.3. Device bound session"},{"refs":[{"id":"ref-for-struct-item\u2460"}],"title":"7.4. Session scope"},{"refs":[{"id":"ref-for-struct-item\u2461"}],"title":"7.5. Scope specification"},{"refs":[{"id":"ref-for-struct-item\u2462"}],"title":"7.6. Session credential"}],"url":"https://infra.spec.whatwg.org/#struct-item"},
 "create-session": {"dfnID":"create-session","dfnText":"create a session","external":false,"refSections":[],"url":"#create-session"},
 "create-session-key-pair": {"dfnID":"create-session-key-pair","dfnText":"create\na session key pair","external":false,"refSections":[],"url":"#create-session-key-pair"},
@@ -3676,10 +3678,10 @@ let refsData = {
 "https://url.spec.whatwg.org/#concept-url": {"displayText":"URL","export":true,"for_":[],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"url","type":"dfn","url":"https://url.spec.whatwg.org/#concept-url"},
 "https://url.spec.whatwg.org/#concept-url-host": {"displayText":"host","export":true,"for_":["url"],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"host","type":"dfn","url":"https://url.spec.whatwg.org/#concept-url-host"},
 "https://url.spec.whatwg.org/#concept-url-origin": {"displayText":"origin","export":true,"for_":["url"],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"origin","type":"dfn","url":"https://url.spec.whatwg.org/#concept-url-origin"},
-"https://url.spec.whatwg.org/#concept-url-path": {"displayText":"path","export":true,"for_":["url"],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"path","type":"dfn","url":"https://url.spec.whatwg.org/#concept-url-path"},
 "https://url.spec.whatwg.org/#domain-label": {"displayText":"domain label","export":true,"for_":[],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"domain label","type":"dfn","url":"https://url.spec.whatwg.org/#domain-label"},
 "https://url.spec.whatwg.org/#host-public-suffix": {"displayText":"public suffix","export":true,"for_":["host"],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"public suffix","type":"dfn","url":"https://url.spec.whatwg.org/#host-public-suffix"},
 "https://url.spec.whatwg.org/#host-registrable-domain": {"displayText":"registrable domain","export":true,"for_":["host"],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"registrable domain","type":"dfn","url":"https://url.spec.whatwg.org/#host-registrable-domain"},
+"https://url.spec.whatwg.org/#url-path-serializer": {"displayText":"URL path serializing","export":true,"for_":[],"level":"1","normative":true,"shortname":"url","spec":"url","status":"current","text":"url path serializing","type":"dfn","url":"https://url.spec.whatwg.org/#url-path-serializer"},
 "https://w3c.github.io/hr-time/#dfn-moment": {"displayText":"moment","export":true,"for_":[],"level":"3","normative":true,"shortname":"hr-time","spec":"hr-time-3","status":"current","text":"moment","type":"dfn","url":"https://w3c.github.io/hr-time/#dfn-moment"},
 "https://w3c.github.io/permissions/#dfn-request-permission-to-use": {"displayText":"request permission to use","export":true,"for_":[],"level":"1","normative":true,"shortname":"permissions","spec":"permissions","status":"current","text":"request permission to use","type":"dfn","url":"https://w3c.github.io/permissions/#dfn-request-permission-to-use"},
 "https://w3c.github.io/permissions/#dom-permissionstate-denied": {"displayText":"denied","export":true,"for_":["PermissionState"],"level":"1","normative":true,"shortname":"permissions","spec":"permissions","status":"current","text":"denied","type":"enum-value","url":"https://w3c.github.io/permissions/#dom-permissionstate-denied"},
