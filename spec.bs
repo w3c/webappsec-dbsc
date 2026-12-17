@@ -440,7 +440,11 @@ both `example.co.uk` and `www.example.de` is `example`.
      return null.
   1. Let |domain sessions| be the user agent's [=session store=][|domain|] as a
      [=/sessions by id map=].
-  1. Return |domain sessions|[|session identifier|] [=with default=] null.
+  1. Let |session| be |domain sessions|[|session identifier|] [=with default=] null.
+  1. If |session| is not null and |session|'s [=expiration timestamp=] is before
+     the present, [=map/remove=] |domain sessions|[|session identifier|] and
+     return null.
+  1. Return |session|.
 </div>
 
 ## Identify if a URL is in scope of a session ## {#algo-url-in-scope}
@@ -460,6 +464,7 @@ both `example.co.uk` and `www.example.de` is `example`.
   1. If |scope|'s [=include site=] is false, return "exclude" if |URL|'s
      [=/origin=] is not [=same origin=] with |scope|'s [=session scope/origin=].
   1. If |URL| matches |session|'s [=refresh URL=], return "exclude".
+  1. Let |path| be the result of [=URL path serializing=] |URL|.
   1. Let |specifications| be the reverse of |scope|'s [=scope specifications=].
   1. [=list/For each=] |scope specification| in |specifications|.
     1. Let |domain pattern| be |scope specification|'s [=scope 
@@ -468,9 +473,9 @@ both `example.co.uk` and `www.example.de` is `example`.
     1. If running [[#algo-domain-pattern-matches]] on |URL|'s [=url/host=]
        and |domain pattern| returns false, [=iteration/continue=].
     1. If any of the following hold, return |scope specification|'s [=scope specification/type=]:
-       1. |URL|'s [=url/path=] is exactly |path pattern|.
-       1. |path pattern| ends in '/' and |URL|'s [=url/path=] starts with |path pattern|.
-       1. |URL|'s [=url/path=] starts with |path pattern| followed by a '/'.
+       1. |path| is exactly |path pattern|.
+       1. |path pattern| ends in '/' and |path| starts with |path pattern|.
+       1. |path| starts with |path pattern| followed by a '/'.
   1. Return "include".
 </div>
 
@@ -854,11 +859,9 @@ pair creation failed.
        |params|["provider_url"].
     1. Let |provider origin| be the [=url/origin=] of |provider URL|.
     1. If |provider origin| is opaque, return "failure".
-    1. Let |provider domain| be the [=host/registrable domain=] of
-       |provider URL|'s [=url/host=].
     1. Let |provider session identifier| be |params|["provider_session_id"].
-    1. Let |provider session| be the session in the user agent's
-       [=session store=][|provider domain|][|provider session identifier|].
+    1. Let |provider session| be the result of running [[#algo-identify-session]]
+       given |provider URL| and |provider session identifier|.
     1. If |provider session| is null, return "failure".
     1. If |provider session|'s [=device bound session/session scope=]
        [=session scope/origin=] is not [=/same origin=] with |provider
@@ -940,8 +943,8 @@ is:
 <pre class="abnf">SecureSessionRegistration = <a>sf-list</a></pre>
 
 Each item in the list must be an inner list, and each item in the inner list
-MUST be an <a>sf-token</a> representing a supported algorithm (ES256, RS256,
-none). Only these three values are currently supported.
+MUST be an <a>sf-token</a> representing a supported algorithm (ES256, ES384,
+RS256, none). Only these four values are currently supported.
 
 The following <a>sf-parameter</a>s are defined:
 - An <a>sf-parameter</a> whose key is "path", and whose value is an
@@ -1274,12 +1277,12 @@ The header of a [=DBSC proof=] MUST contain at least the following <a>sf-paramet
   :: a [=string=]. This MUST be "dbsc+jwt".
   : alg
   :: a [=string=] defining the algorithm used to sign this JWT. It MUST be
-    "RS256", "ES256", or "none" from [IANA.JOSE.ALGS].
+    "RS256", "ES256", "ES384", or "none" from [IANA.JOSE.ALGS].
   : jwk
   :: a JWK as specified in [[!RFC7517]]. This MUST be present for registration
-    requests if the algorithm is "RS256" or "ES256". It MUST not be present on
-    registration requests if the algorithm is "none". It MUST not be present for
-    refresh requests.
+    requests if the algorithm is "RS256", "ES256", or "ES384". It MUST not be
+    present on registration requests if the algorithm is "none". It MUST not be
+    present for refresh requests.
 
 The payload of [=DBSC proof=] MUST contain at least the following claims:
   : jti
